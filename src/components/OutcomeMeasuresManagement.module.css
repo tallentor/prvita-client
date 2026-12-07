@@ -1,0 +1,39 @@
+.toolbar { flex-wrap: wrap; }
+.filterSelect { flex: 0 1 190px; margin-left: 0; }
+.filterSelect select { width: 100%; min-width: 0; }
+.dateFilter { flex: 0 1 170px; margin-left: 0; }
+.dateFilter input[type="date"] { width: 100%; min-width: 0; border: 0; outline: none; background: transparent; color: var(--color-text); font: inherit; font-size: var(--text-small); }
+.patientSelect { width: 100%; margin-left: 0; }
+.patientSelect select { width: 100%; min-width: 0; }
+.permissionNote { margin: 0 0 18px; }
+.responseHelp { margin: 0 0 15px; color: var(--color-text-muted); font-size: var(--text-small); line-height: 1.55; }
+.answerGrid { display: grid; grid-template-columns: repeat(5, minmax(110px, 1fr)); gap: 12px; }
+.answerField { display: flex; min-width: 0; flex-direction: column; gap: 6px; color: var(--color-text-secondary); font-size: var(--text-small); font-weight: 600; }
+.answerField select { width: 100%; min-height: 43px; padding: 0 10px; border: 1px solid var(--color-field-border); border-radius: 7px; outline: none; background: var(--color-surface); color: var(--color-text); font: inherit; font-size: var(--text-small); font-weight: 400; }
+.answerField select:focus-visible { border-color: var(--color-brand-mid); box-shadow: var(--focus-ring); }
+.notes { width: 100%; min-height: 82px; resize: vertical; padding: 10px 12px; border: 1px solid var(--color-field-border); border-radius: 7px; outline: none; background: var(--color-surface); color: var(--color-ink); font: inherit; font-size: var(--text-small); font-weight: 400; line-height: 1.5; }
+.notes:focus-visible { border-color: var(--color-brand-mid); box-shadow: var(--focus-ring); }
+.painInput { max-width: 540px; padding: 20px; border: 1px solid var(--color-border); border-radius: 9px; background: var(--color-surface-subtle); }
+.painInput label { display: flex; justify-content: space-between; gap: 12px; color: var(--color-text-secondary); font-size: var(--text-body); }
+.painInput label strong { color: var(--color-brand-dark); font-size: var(--text-body-large); }
+.painInput input { width: 100%; margin: 23px 0 8px; accent-color: var(--color-brand); }
+.painInput > div { display: flex; justify-content: space-between; color: var(--color-text-muted); font-size: var(--text-caption); }
+.scorePreview { display: flex; width: fit-content; min-width: min(100%, 380px); flex-direction: column; gap: 5px; margin-top: 19px; padding: 13px 16px; border: 1px solid var(--color-info-note-border); border-radius: 8px; background: var(--color-info-note-bg); }
+.scorePreview > span { color: var(--color-info-note); font-size: var(--text-caption); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.scorePreview > strong { color: var(--color-ink-strong); font-size: var(--text-section-title); }
+.scorePreview > small { color: var(--color-text-muted); font-size: var(--text-small); }
+.answerSummary { display: grid; grid-template-columns: repeat(10, minmax(38px, 1fr)); gap: 8px; }
+.answerSummary > span { display: flex; min-height: 54px; flex-direction: column; align-items: center; justify-content: center; gap: 3px; border: 1px solid var(--color-border-soft); border-radius: 7px; background: var(--color-surface-subtle); }
+.answerSummary small { color: var(--color-text-muted); font-size: 10px; }
+.answerSummary strong { color: var(--color-ink-strong); font-size: var(--text-small); }
+.historyCard { margin-top: 18px; }
+.chartWrap { overflow-x: auto; }
+.chartWrap svg { display: block; width: 100%; min-width: 480px; height: auto; }
+.chartWrap svg line { stroke: var(--color-border); stroke-width: 1; }
+.chartWrap svg polyline { stroke: var(--color-brand); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.chartWrap svg circle { fill: var(--color-surface); stroke: var(--color-brand); stroke-width: 3; }
+.chartWrap svg text { fill: var(--color-text-muted); font: 11px var(--font-body); }
+.chartDirection { margin: 0 15px 15px; color: var(--color-text-muted); font-size: var(--text-small); }
+.emptyHistory { color: var(--color-text-muted); font-size: var(--text-small); }
+@media (max-width: 800px) { .toolbar { align-items: stretch; } .filterSelect, .dateFilter { flex: 1 1 155px; } .answerGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .answerGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .answerSummary { grid-template-columns: repeat(5, minmax(38px, 1fr)); } }

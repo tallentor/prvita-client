@@ -1,0 +1,35 @@
+.page { min-height: 100vh; display: flex; flex-direction: column; padding: 0 clamp(1.25rem, 6vw, 7rem); background: var(--color-canvas); color: var(--color-ink-strong); }
+.header, .footer { display: flex; align-items: center; justify-content: space-between; }
+.header { min-height: 82px; border-bottom: 1px solid var(--color-border); }
+.brand { display: inline-flex; align-items: center; gap: .7rem; color: var(--color-ink-strong); font-size: var(--text-brand); font-weight: 700; letter-spacing: -.06em; text-decoration: none; }
+.brandMark { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 11px; background: var(--color-brand); color: white; font-family: var(--font-display); font-size: var(--text-brand-mark); font-weight: 400; }
+.period { color: var(--color-accent-mid); }
+.secure, .footer { color: var(--color-text-muted); font-size: var(--text-meta); font-weight: 700; letter-spacing: .1em; }
+.card { width: min(100%, 520px); margin: auto; padding: clamp(1.6rem, 5vw, 3rem); border: 1px solid var(--color-border); border-radius: 16px; background: var(--color-surface); box-shadow: var(--shadow-login); }
+.eyebrow { margin: 0 0 .8rem; color: var(--color-brand); font-size: var(--text-caption); font-weight: 700; letter-spacing: .12em; }
+.card h1, .statePanel h1 { margin: 0; color: var(--color-ink-strong); font-family: var(--font-display); font-size: clamp(2rem, 5vw, 2.7rem); font-weight: 400; letter-spacing: -.045em; line-height: 1.12; }
+.intro, .statePanel > p:not(.eyebrow) { margin: .8rem 0 1.5rem; color: var(--color-text-muted); font-size: var(--text-small); line-height: 1.7; }
+.form { display: flex; flex-direction: column; }
+.form label { margin: 1rem 0 .45rem; color: var(--color-text); font-size: var(--text-small); font-weight: 600; }
+.passwordField { display: flex; align-items: center; border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-surface); }
+.passwordField:focus-within { border-color: var(--color-brand-mid); box-shadow: var(--focus-ring); }
+.passwordField input { width: 100%; min-width: 0; min-height: 50px; padding: .7rem .8rem; border: 0; outline: 0; background: transparent; color: var(--color-ink); font: inherit; font-size: var(--text-small); }
+.visibility { min-height: 42px; margin-right: .35rem; padding: 0 .65rem; border: 0; border-radius: 6px; background: transparent; color: var(--color-brand-dark); font: inherit; font-size: var(--text-caption); font-weight: 700; cursor: pointer; }
+.visibility:hover { background: var(--color-brand-soft); }
+.requirements, .expiry { margin: .5rem 0 0; color: var(--color-text-muted); font-size: var(--text-meta); line-height: 1.55; }
+.primary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; min-height: 52px; margin-top: 1.4rem; padding: 0 1.1rem; border: 0; border-radius: 8px; background: var(--color-brand); color: #fff; font: inherit; font-size: var(--text-small); font-weight: 700; cursor: pointer; }
+.primary:hover { background: var(--color-brand-dark); }
+.primary:disabled { opacity: .7; cursor: wait; }
+.error { margin: .85rem 0 0; color: var(--color-danger); font-size: var(--text-meta); line-height: 1.5; }
+.expiry { margin-top: 1rem; text-align: center; }
+.statePanel { text-align: center; }
+.statePanel .eyebrow { margin-top: 1.1rem; }
+.statePanel > p:not(.eyebrow) { margin-bottom: .5rem; }
+.stateIcon, .successIcon { display: inline-grid; width: 46px; height: 46px; place-items: center; border-radius: 50%; background: var(--color-danger-soft); color: var(--color-danger); font-size: 1.45rem; font-weight: 700; }
+.successIcon { background: var(--color-status-active-bg); color: var(--color-status-active); }
+.spinner { display: inline-block; width: 36px; height: 36px; border: 3px solid var(--color-border); border-top-color: var(--color-brand); border-radius: 50%; animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.textButton { display: block; margin: 1.2rem auto 0; padding: .5rem; border: 0; background: transparent; color: var(--color-brand-dark); font: inherit; font-size: var(--text-meta); font-weight: 700; cursor: pointer; }
+.footer { min-height: 62px; gap: 1rem; font-size: var(--text-meta); }
+@media (max-width: 600px) { .page { padding: 0 1rem; } .header { min-height: 70px; } .secure { font-size: .8rem; } .card { margin: 2.5rem auto; padding: 1.5rem; } .footer { flex-direction: column; justify-content: center; gap: .25rem; text-align: center; font-size: .8rem; letter-spacing: .06em; } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 2s; } }

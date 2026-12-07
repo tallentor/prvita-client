@@ -1,0 +1,20 @@
+.wrap { position: relative; }
+.trigger { position: relative; display: grid; width: 40px; height: 40px; place-items: center; border: 1px solid transparent; border-radius: 8px; background: transparent; color: inherit; cursor: pointer; }
+.trigger:hover, .trigger[aria-expanded="true"] { background: var(--color-surface-tint); }
+.count { position: absolute; top: -4px; right: -6px; display: grid; min-width: 18px; height: 18px; place-items: center; padding: 0 4px; border: 2px solid var(--color-surface); border-radius: 999px; background: var(--color-brand); color: #fff; font-size: 10px; font-weight: 700; line-height: 1; }
+.panel { position: absolute; z-index: 50; top: calc(100% + 10px); right: 0; width: min(370px, calc(100vw - 28px)); overflow: hidden; border: 1px solid var(--color-border); border-radius: 12px; background: var(--color-surface); box-shadow: 0 14px 38px rgba(18, 39, 31, .17); color: var(--color-text); }
+.panel header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 15px 16px; border-bottom: 1px solid var(--color-border-soft); }
+.panel header div { display: grid; gap: 3px; }
+.panel header strong { font-size: .95rem; }
+.panel header small, .panel li small { color: var(--color-text-muted); font-size: .75rem; }
+.panel header > button { border: 0; background: transparent; color: var(--color-brand); font: inherit; font-size: .82rem; font-weight: 650; cursor: pointer; }
+.panel ul { max-height: 390px; margin: 0; padding: 0; overflow-y: auto; list-style: none; }
+.panel li { border-bottom: 1px solid var(--color-border-soft); }
+.panel li:last-child { border-bottom: 0; }
+.panel li[data-unread="true"] { background: var(--color-surface-soft); }
+.panel li > button { display: grid; width: 100%; gap: 5px; padding: 13px 16px; border: 0; background: transparent; color: inherit; text-align: left; cursor: pointer; }
+.panel li > button:hover { background: var(--color-surface-tint); }
+.panel li strong { font-size: .83rem; }
+.panel li span { overflow: hidden; color: var(--color-text-muted); font-size: .78rem; text-overflow: ellipsis; white-space: nowrap; }
+.empty, .error { margin: 0; padding: 22px 16px; color: var(--color-text-muted); font-size: .85rem; }
+.error { color: var(--color-danger); }

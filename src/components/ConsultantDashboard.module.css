@@ -1,0 +1,23 @@
+.backdrop { position: fixed; z-index: 100; inset: 0; display: grid; place-items: center; padding: 18px; background: var(--color-overlay-scrim); }
+.dialog { position: relative; width: min(570px, 100%); max-height: min(90vh, 760px); overflow-y: auto; padding: 28px; border: 1px solid var(--color-border); border-radius: 14px; background: var(--color-surface); box-shadow: var(--shadow-popover); }
+.dialog h2 { margin: 0 32px 20px 0; color: var(--color-ink-strong); font-family: var(--font-display); font-size: var(--text-section-title); font-weight: 500; }
+.close { position: absolute; top: 12px; right: 12px; display: grid; width: 34px; height: 34px; place-items: center; border: 0; border-radius: 8px; background: var(--color-surface-soft); color: var(--color-text-muted); font-size: 22px; cursor: pointer; }
+.facts { display: grid; gap: 0; margin: 0; border-top: 1px solid var(--color-border-soft); }
+.facts > div { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--color-border-soft); }
+.facts dt { color: var(--color-text-muted); font-size: var(--text-small); }
+.facts dd { margin: 0; overflow-wrap: anywhere; color: var(--color-text); font-size: var(--text-small); font-weight: 600; }
+.detailSummary { margin: 16px 0 0; padding: 12px 14px; border-radius: 8px; background: var(--color-surface-soft); color: var(--color-text-secondary); font-size: var(--text-small); line-height: 1.55; }
+.dialogActions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 22px; }
+.logoutError { position: fixed; z-index: 70; right: 22px; bottom: 18px; max-width: min(380px, calc(100vw - 44px)); margin: 0; padding: 11px 14px; border: 1px solid var(--color-danger-border); border-radius: 9px; background: var(--color-danger-soft); color: var(--color-danger); font-size: var(--text-small); box-shadow: var(--shadow-card); }
+.updateMeta { display: flex; align-items: center; gap: 12px; }
+.tableSubline { display: block; margin-top: 4px; color: var(--color-text-muted); font-size: var(--text-caption); overflow-wrap: anywhere; }
+.overviewSections { display: grid; gap: 18px; }
+.consultantNavHeading { font-size: 12px; letter-spacing: .08em; }
+.consultantLabel { font-size: 14px; letter-spacing: .09em; }
+@media (max-width: 760px) {
+  .overviewSections { gap: 12px; }
+  .dialog { padding: 23px 18px; }
+  .facts > div { grid-template-columns: 1fr; gap: 4px; }
+  .dialogActions { justify-content: stretch; }
+  .dialogActions > button { flex: 1; }
+}

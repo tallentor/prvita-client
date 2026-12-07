@@ -1,0 +1,24 @@
+.dateFilter { display: flex; align-items: center; gap: 7px; color: var(--color-text-muted); font-size: var(--text-meta); white-space: nowrap; }
+.dateFilter input { min-height: 42px; min-width: 138px; padding: 7px 9px; border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-surface); color: var(--color-text); font: inherit; font-size: var(--text-meta); }
+.dateFilter input:focus-visible, .patientFilter select:focus-visible, .reportField textarea:focus-visible { border-color: var(--color-brand-mid); outline: none; box-shadow: var(--focus-ring); }
+.patientFilter { display: flex; align-items: center; gap: 12px; padding: 12px 18px; border-bottom: 1px solid var(--color-border-soft); color: var(--color-text-muted); font-size: var(--text-meta); }
+.patientFilter select { width: min(390px, 100%); min-height: 42px; padding: 7px 10px; border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-surface); color: var(--color-text); font: inherit; font-size: var(--text-small); }
+.selectControl { width: 100%; min-height: 47px; padding: 9px 38px 9px 12px; appearance: none; border: 1px solid var(--color-field-border); border-radius: 7px; outline: none; background-color: var(--color-surface); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2357806b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; color: var(--color-ink); font: inherit; font-size: var(--text-small); font-weight: 400; cursor: pointer; }
+.selectControl:focus-visible { border-color: var(--color-brand-mid); box-shadow: var(--focus-ring); }
+.reportTable { min-width: 1050px; }
+.reportLink { display: flex; min-width: 190px; flex-direction: column; gap: 4px; padding: 0; border: 0; background: transparent; color: var(--color-ink-strong); text-align: left; cursor: pointer; }
+.reportLink strong { font-size: var(--text-small); font-weight: 650; }
+.reportLink small { color: var(--color-text-muted); font-size: var(--text-meta); }
+.reportLink:hover strong { color: var(--color-brand-dark); text-decoration: underline; text-underline-offset: 3px; }
+.reportStatus[data-report-status="DRAFT"] { border-color: var(--color-status-invited-border); background: var(--color-status-invited-bg); color: var(--color-status-invited); }
+.reportStatus[data-report-status="FINALIZED"] { border-color: var(--color-status-active-border); background: var(--color-status-active-bg); color: var(--color-status-active); }
+.reportStatus[data-report-status="ARCHIVED"] { border-color: var(--color-status-deactivated-border); background: var(--color-status-deactivated-bg); color: var(--color-status-deactivated); }
+.reportField { grid-column: 1 / -1; }
+.reportField textarea { width: 100%; min-height: 90px; padding: 11px 12px; border: 1px solid var(--color-field-border); border-radius: 7px; outline: none; background: var(--color-surface); color: var(--color-ink); font: inherit; font-size: var(--text-small); font-weight: 400; line-height: 1.55; resize: vertical; }
+.reportText { margin: 0; color: var(--color-text-secondary); font-size: var(--text-small); line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }
+.history { display: grid; gap: 0; }
+.history > div { display: flex; flex-direction: column; gap: 5px; padding: 12px 0; border-top: 1px solid var(--color-border-soft); }
+.history strong { color: var(--color-ink-strong); font-size: var(--text-small); font-weight: 600; text-transform: capitalize; }
+.history small { color: var(--color-text-muted); font-size: var(--text-meta); }
+@media (max-width: 800px) { .dateFilter { flex: 1; } .dateFilter input { flex: 1; min-width: 0; } }
+@media (max-width: 600px) { .patientFilter { align-items: stretch; flex-direction: column; padding: 12px; } .patientFilter select { width: 100%; } .dateFilter { min-width: calc(50% - 5px); justify-content: space-between; } .dateFilter input { width: 60%; } .reportField { grid-column: 1; } }
