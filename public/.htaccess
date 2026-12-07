@@ -1,0 +1,15 @@
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # API requests belong to the API host and should not receive the SPA shell.
+  RewriteRule ^api(?:/|$) - [L]
+
+  RewriteRule ^index\.html$ - [L]
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Serve the SPA for application routes such as /verify-email.
+  RewriteRule ^ /index.html [L]
+</IfModule>

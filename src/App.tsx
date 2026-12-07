@@ -8,18 +8,19 @@ import { getMe, login, logout, type SafeUser } from './lib/api';
 
 type AuthState = 'loading' | 'signed-out' | 'signed-in';
 
-const initialInvitationRoute = window.location.pathname === '/accept-invitation';
-const initialVerificationRoute = window.location.pathname !== '/' && !initialInvitationRoute;
+const initialPath = window.location.pathname.replace(/\/+$/, '') || '/';
+const initialInvitationRoute = initialPath === '/accept-invitation';
+const initialVerificationRoute = initialPath === '/verify-email';
 const verificationParams = new URLSearchParams(window.location.hash.slice(1));
 const initialVerificationToken = initialVerificationRoute ? verificationParams.get('token') ?? '' : '';
 const initialVerificationInvitation = initialVerificationRoute ? verificationParams.get('invitation') ?? '' : '';
-if (initialVerificationRoute && window.location.hash) window.history.replaceState(null, '', window.location.pathname);
+if (initialVerificationRoute && window.location.hash) window.history.replaceState(null, '', initialPath);
 const initialInvitationToken = initialInvitationRoute
   ? new URLSearchParams(window.location.hash.slice(1)).get('token') ?? new URLSearchParams(window.location.search).get('token') ?? ''
   : '';
 if (initialInvitationRoute && (window.location.hash || window.location.search)) {
   // Keep the bearer token in memory only after reading the invite link.
-  window.history.replaceState(null, '', '/accept-invitation');
+  window.history.replaceState(null, '', initialPath);
 }
 
 export default function App() {
