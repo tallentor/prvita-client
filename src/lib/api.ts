@@ -13,10 +13,13 @@ export class ApiError extends Error {
   constructor(message: string, public readonly status: number, public readonly fields?: Record<string, string>) { super(message); }
 }
 
+const configuredApiBaseUrl = import.meta.env.VITE_API_BASE_URL?.trim();
+const apiBaseUrl = (configuredApiBaseUrl || (import.meta.env.PROD ? 'https://api.prvita.com' : '')).replace(/\/+$/, '');
+
 export async function apiRequest<T>(path: string, init?: RequestInit): Promise<T> {
   const headers = new Headers(init?.headers);
   if (!headers.has('Accept')) headers.set('Accept', 'application/json');
-  const response = await fetch(path, { credentials: 'same-origin', ...init, headers });
+  const response = await fetch(`${apiBaseUrl}${path}`, { ...init, credentials: 'include', headers });
   if (!response.ok) {
     const data = await response.json().catch(() => ({})) as { error?: string; fields?: Record<string, string> };
     throw new ApiError(data.error ?? 'The request could not be completed', response.status, data.fields);
