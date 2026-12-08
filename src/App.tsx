@@ -3,6 +3,7 @@ import Dashboard from './components/Dashboard';
 import InvitationAcceptance from './components/InvitationAcceptance';
 import EmailVerification from './components/EmailVerification';
 import ConsultantDashboard from './components/ConsultantDashboard';
+import PatientWorkspace from './components/PatientWorkspace';
 import styles from './App.module.css';
 import { getMe, login, logout, type SafeUser } from './lib/api';
 
@@ -87,7 +88,7 @@ export default function App() {
   if (authState === 'signed-in' && user) {
     if (user.role === 'PHYSIOTHERAPIST') return <Dashboard user={user} csrfToken={csrfToken} onLogout={handleLogout} logoutBusy={busy} logoutError={error} />;
     if (user.role === 'CONSULTANT') return <ConsultantDashboard user={user} csrfToken={csrfToken} onLogout={handleLogout} logoutBusy={busy} logoutError={error} />;
-    return <AccountWorkspace user={user} onLogout={handleLogout} busy={busy} error={error} />;
+    return <PatientWorkspace user={user} csrfToken={csrfToken} onLogout={handleLogout} logoutBusy={busy} logoutError={error} />;
   }
 
   return (
@@ -121,43 +122,6 @@ export default function App() {
         </section>
       </section>
       <footer className={styles.authFooter}><span>PERSONAL CARE. MEANINGFUL PROGRESS.</span><span>SECURE CLINIC WORKSPACE</span></footer>
-    </main>
-  );
-}
-
-function AccountWorkspace({ user, onLogout, busy, error }: {
-  user: SafeUser;
-  onLogout: () => Promise<void>;
-  busy: boolean;
-  error: string;
-}) {
-  const workspace = 'Patient';
-  return (
-    <main className={styles.authPage}>
-      <header className={styles.authHeader}>
-        <a className={styles.brand} href="/" aria-label="Prvita home">
-          <span className={styles.brandMark} aria-hidden="true">P</span>
-          <span>prvita<span className={styles.brandPeriod}>.</span></span>
-        </a>
-        <span className={styles.location}>{workspace.toUpperCase()} WORKSPACE</span>
-      </header>
-      <section className={styles.loginLayout} aria-labelledby="workspace-title">
-        <div className={styles.copy}>
-          <p className={styles.eyebrow}><span /> PRVITA PORTAL</p>
-          <h1 id="workspace-title">Your {workspace.toLowerCase()}<br /><em>workspace.</em></h1>
-          <p className={styles.intro}>You’re signed in to Prvita as {user.displayName}.</p>
-        </div>
-        <section className={styles.loginCard} aria-label={`${workspace} account`}>
-          <span className={styles.cardEyebrow}>{workspace.toUpperCase()} ACCOUNT</span>
-          <h2 className={styles.accessTitle}>Welcome, {user.displayName}</h2>
-          <p className={styles.formIntro}>{user.email}</p>
-          {error && <p className={styles.error} role="alert">{error}</p>}
-          <button className={styles.primaryButton} type="button" onClick={() => void onLogout()} disabled={busy}>
-            {busy ? 'Signing out…' : 'Sign out'}
-          </button>
-        </section>
-      </section>
-      <footer className={styles.authFooter}><span>PERSONAL CARE. MEANINGFUL PROGRESS.</span><span>SECURE PRVITA WORKSPACE</span></footer>
     </main>
   );
 }

@@ -99,6 +99,20 @@ export const getExercisePlan = (id:string) => apiRequest<{plan:ExercisePlan;hist
 export const createExercisePlan = (input:ExercisePlanInput,csrfToken:string) => apiRequest<{plan:ExercisePlan}>('/api/exercise-plans',{method:'POST',headers:{'Content-Type':'application/json','X-CSRF-Token':csrfToken},body:JSON.stringify(input)});
 export const updateExercisePlan = (id:string,input:Partial<ExercisePlanInput>,csrfToken:string) => apiRequest<{plan:ExercisePlan}>(`/api/exercise-plans/${encodeURIComponent(id)}`,{method:'PATCH',headers:{'Content-Type':'application/json','X-CSRF-Token':csrfToken},body:JSON.stringify(input)});
 
+export interface PatientExerciseCheckIn {
+  id: string; patientId: string; planId: string; exerciseId: string; completedAt: string;
+  completedSets: number | null; completedRepetitions: number | null; painScore: number | null; patientComment: string | null;
+  exercise: { id: string; name: string };
+}
+export interface PatientExercisePlan extends Omit<ExercisePlan, 'patient' | 'exercises'> {
+  exercises: Array<ExerciseInput & { id: string; createdAt: string; updatedAt: string; checkIns: Array<Omit<PatientExerciseCheckIn, 'exercise'>> }>;
+}
+export interface PatientCheckInInput { exerciseId: string; completedSets: number | null; completedRepetitions: number | null; painScore: number | null; patientComment: string | null }
+export interface PatientHistoryCheckIn extends PatientExerciseCheckIn { exercise: PatientExerciseCheckIn['exercise'] & { plan: { title: string } } }
+export const getPatientExercisePlans = () => apiRequest<{ plans: PatientExercisePlan[] }>('/api/patient/exercise-plans');
+export const getPatientCheckInHistory = () => apiRequest<{ checkIns: PatientHistoryCheckIn[] }>('/api/patient/check-ins');
+export const createPatientCheckIn = (planId: string, input: PatientCheckInInput, csrfToken: string) => apiRequest<{ checkIn: PatientExerciseCheckIn }>(`/api/patient/exercise-plans/${encodeURIComponent(planId)}/check-ins`, withCsrf(csrfToken, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(input) }));
+
 export type AccountStatus = SafeUser['status'];
 
 export interface PatientListItem {
